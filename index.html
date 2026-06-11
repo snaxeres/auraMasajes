@@ -1,14 +1,23 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aura — Masajes Corporal & Bienestar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet" />
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     :root {
       --cream: #f5f0e8;
@@ -23,7 +32,9 @@
       --radius: 2px;
     }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       font-family: 'DM Sans', sans-serif;
@@ -35,7 +46,9 @@
     /* NAV */
     nav {
       position: fixed;
-      top: 0; left: 0; right: 0;
+      top: 0;
+      left: 0;
+      right: 0;
       z-index: 100;
       display: flex;
       align-items: center;
@@ -44,12 +57,14 @@
       background: transparent;
       transition: background 0.4s ease, backdrop-filter 0.4s ease, padding 0.4s ease;
     }
+
     nav.scrolled {
       background: rgba(245, 240, 232, 0.88);
       backdrop-filter: blur(12px);
       padding: 1rem 4rem;
       border-bottom: 1px solid var(--sand);
     }
+
     .nav-logo {
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.6rem;
@@ -58,12 +73,18 @@
       color: var(--deep);
       text-decoration: none;
     }
-    .nav-logo span { color: var(--gold); font-style: italic; }
+
+    .nav-logo span {
+      color: var(--gold);
+      font-style: italic;
+    }
+
     .nav-links {
       display: flex;
       gap: 2.5rem;
       list-style: none;
     }
+
     .nav-links a {
       font-size: 0.78rem;
       letter-spacing: 0.18em;
@@ -74,11 +95,21 @@
       transition: opacity 0.2s;
 
     }
-    .nav-links a:hover, .nav-links a.active { opacity: 1; color: var(--gold); }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      opacity: 1;
+      color: var(--gold);
+    }
 
     /* PAGES */
-    .page { display: none; }
-    .page.active { display: block; }
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
 
     /* ======================== HERO ======================== */
     #home {
@@ -91,7 +122,7 @@
     .hero {
       min-height: 100vh;
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: 1fr 1fr;
       position: relative;
       overflow: hidden;
     }
@@ -125,6 +156,7 @@
       opacity: 0;
       animation: fadeUp 0.8s ease 0.5s forwards;
     }
+
     .hero-title em {
       font-style: italic;
       color: var(--gold);
@@ -151,7 +183,11 @@
       opacity: 0;
       animation: fadeUp 0.8s ease 0.8s forwards;
     }
-    .hero-desc strong { color: var(--deep); font-weight: 500; }
+
+    .hero-desc strong {
+      color: var(--deep);
+      font-weight: 500;
+    }
 
     .hero-ctas {
       display: flex;
@@ -175,7 +211,11 @@
       border: none;
       transition: background 0.3s, transform 0.2s;
     }
-    .btn-primary:hover { background: var(--bark); transform: translateY(-2px); }
+
+    .btn-primary:hover {
+      background: var(--bark);
+      transform: translateY(-2px);
+    }
 
     .btn-outline {
       display: inline-flex;
@@ -191,7 +231,12 @@
       border: 1px solid var(--stone);
       transition: border-color 0.3s, color 0.3s, transform 0.2s;
     }
-    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
 
     .hero-right {
       position: relative;
@@ -202,23 +247,25 @@
     .hero-img-placeholder {
       width: 100%;
       height: 100%;
-      background: linear-gradient(135deg, var(--sand) 0%, var(--stone) 50%, var(--bark) 100%);
-      position: relative;
+      background: var(--cream);
+      /* fondo neutro para que no se vean bordes raros */
       display: flex;
       align-items: center;
       justify-content: center;
     }
+
     .hero-img-placeholder::before {
       content: '';
       position: absolute;
       inset: 0;
       background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
     }
+
     .hero-img-placeholder .placeholder-label {
       font-family: 'Cormorant Garamond', serif;
       font-size: 0.9rem;
       letter-spacing: 0.2em;
-      color: rgba(255,255,255,0.5);
+      color: rgba(255, 255, 255, 0.5);
       text-transform: uppercase;
       text-align: center;
       padding: 2rem;
@@ -236,6 +283,7 @@
       border-left: 3px solid var(--gold);
       animation: fadeUp 0.8s ease 1.2s both;
     }
+
     .hero-badge p {
       font-size: 0.72rem;
       letter-spacing: 0.16em;
@@ -243,6 +291,7 @@
       color: var(--text-muted);
       margin-bottom: 0.3rem;
     }
+
     .hero-badge strong {
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.4rem;
@@ -263,12 +312,14 @@
       opacity: 0;
       animation: fadeUp 1s ease 1.5s forwards;
     }
+
     .scroll-hint span {
       font-size: 0.65rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--text-muted);
     }
+
     .scroll-line {
       width: 1px;
       height: 40px;
@@ -276,6 +327,7 @@
       position: relative;
       overflow: hidden;
     }
+
     .scroll-line::after {
       content: '';
       position: absolute;
@@ -286,8 +338,15 @@
       background: var(--gold);
       animation: scrollDown 1.8s ease infinite;
     }
+
     @keyframes scrollDown {
-      0% { top: -100%; } 100% { top: 100%; }
+      0% {
+        top: -100%;
+      }
+
+      100% {
+        top: 100%;
+      }
     }
 
     /* HOME — servicios preview */
@@ -295,6 +354,7 @@
       padding: 6rem 4rem;
       background: var(--white);
     }
+
     .section-label {
       font-size: 0.72rem;
       letter-spacing: 0.28em;
@@ -302,6 +362,7 @@
       color: var(--gold);
       margin-bottom: 1rem;
     }
+
     .section-title {
       font-family: 'Cormorant Garamond', serif;
       font-size: clamp(2rem, 4vw, 3rem);
@@ -309,7 +370,12 @@
       color: var(--deep);
       margin-bottom: 1rem;
     }
-    .section-title em { font-style: italic; color: var(--bark); }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--bark);
+    }
+
     .section-subtitle {
       font-size: 0.95rem;
       color: var(--text-muted);
@@ -330,10 +396,12 @@
       border-bottom: 2px solid transparent;
       transition: border-color 0.3s, transform 0.3s;
     }
+
     .service-card-preview:hover {
       border-color: var(--gold);
       transform: translateY(-4px);
     }
+
     .service-card-preview .card-number {
       font-family: 'Cormorant Garamond', serif;
       font-size: 3rem;
@@ -342,6 +410,7 @@
       line-height: 1;
       margin-bottom: 1rem;
     }
+
     .service-card-preview h3 {
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.4rem;
@@ -349,6 +418,7 @@
       color: var(--deep);
       margin-bottom: 0.75rem;
     }
+
     .service-card-preview p {
       font-size: 0.88rem;
       color: var(--text-muted);
@@ -364,6 +434,7 @@
       gap: 2rem;
       flex-wrap: wrap;
     }
+
     .home-cta-banner h2 {
       font-family: 'Cormorant Garamond', serif;
       font-size: clamp(1.8rem, 3vw, 2.5rem);
@@ -371,7 +442,12 @@
       color: var(--white);
       max-width: 500px;
     }
-    .home-cta-banner h2 em { font-style: italic; color: var(--gold-light); }
+
+    .home-cta-banner h2 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
     .btn-gold {
       display: inline-flex;
       align-items: center;
@@ -388,13 +464,18 @@
       transition: background 0.3s, transform 0.2s;
       white-space: nowrap;
     }
-    .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+    .btn-gold:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+    }
 
     /* ======================== SERVICIOS ======================== */
     #servicios {
       padding: 8rem 4rem 6rem;
       background: var(--cream);
     }
+
     .servicios-header {
       text-align: center;
       margin-bottom: 4rem;
@@ -411,9 +492,10 @@
       overflow: hidden;
       transition: transform 0.3s, box-shadow 0.3s;
     }
+
     .servicio-card:hover {
       transform: translateY(-6px);
-      box-shadow: 0 20px 60px rgba(44,31,20,0.12);
+      box-shadow: 0 20px 60px rgba(44, 31, 20, 0.12);
     }
 
     .servicio-img {
@@ -421,44 +503,53 @@
       position: relative;
       overflow: hidden;
     }
-    .servicio-img img{
+
+    .servicio-img img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       filter: brightness(0.45);
     }
+
     /* === REEMPLAZÁ ESTOS GRADIENTES CON tus imágenes reales === */
     /* .servicio-img img { width:100%; height:100%; object-fit:cover; } */
     .servicio-img.img-descontracturante {
       background: linear-gradient(135deg, #8a6f52 0%, #c9b89a 100%);
     }
+
     .servicio-img.img-relajante {
       background: linear-gradient(135deg, #6b8a7a 0%, #a8c4b4 100%);
     }
+
     .servicio-img.img-recuperacion {
       background: linear-gradient(135deg, #5a6b8a 0%, #96a8c4 100%);
     }
+
     .servicio-img.img-pies {
       background: linear-gradient(135deg, #8a7a52 0%, #c4b48a 100%);
     }
+
     .servicio-img.img-silla {
       background: linear-gradient(135deg, #7a5a8a 0%, #b49ac4 100%);
     }
+
     .servicio-img.img-domicilio {
       background: linear-gradient(135deg, #5a8a6b 0%, #8ac4a0 100%);
     }
+
     .servicio-img-label {
       position: absolute;
       bottom: 1rem;
       left: 1rem;
-      background: rgba(255,255,255,0.15);
+      background: rgba(255, 255, 255, 0.15);
       backdrop-filter: blur(8px);
       padding: 0.4rem 0.8rem;
       font-size: 0.65rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: rgba(255,255,255,0.8);
+      color: rgba(255, 255, 255, 0.8);
     }
+
     /* Placeholder comment visible en código */
     .servicio-img::after {
       content: attr(data-placeholder);
@@ -469,7 +560,7 @@
       font-family: 'Cormorant Garamond', serif;
       font-size: 0.85rem;
       letter-spacing: 0.15em;
-      color: rgba(255,255,255,0.4);
+      color: rgba(255, 255, 255, 0.4);
       text-align: center;
       width: 80%;
       pointer-events: none;
@@ -478,6 +569,7 @@
     .servicio-body {
       padding: 2rem;
     }
+
     .servicio-tag {
       display: inline-block;
       font-size: 0.65rem;
@@ -488,6 +580,7 @@
       padding: 0.2rem 0.6rem;
       margin-bottom: 1rem;
     }
+
     .servicio-body h3 {
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.5rem;
@@ -495,16 +588,19 @@
       color: var(--deep);
       margin-bottom: 0.75rem;
     }
+
     .servicio-body p {
       font-size: 0.88rem;
       color: var(--text-muted);
       line-height: 1.7;
       margin-bottom: 1.5rem;
     }
+
     .servicio-benefits {
       list-style: none;
       margin-bottom: 1.5rem;
     }
+
     .servicio-benefits li {
       font-size: 0.82rem;
       color: var(--text-muted);
@@ -512,12 +608,14 @@
       padding-left: 1.2rem;
       position: relative;
     }
+
     .servicio-benefits li::before {
       content: '—';
       position: absolute;
       left: 0;
       color: var(--gold);
     }
+
     .servicio-wsp {
       display: inline-flex;
       align-items: center;
@@ -531,7 +629,11 @@
       padding-bottom: 0.2rem;
       transition: color 0.2s, border-color 0.2s;
     }
-    .servicio-wsp:hover { color: var(--gold); border-color: var(--gold); }
+
+    .servicio-wsp:hover {
+      color: var(--gold);
+      border-color: var(--gold);
+    }
 
     /* ======================== CONTACTO ======================== */
     #contacto {
@@ -543,9 +645,20 @@
       padding: 8rem 4rem 5rem;
       text-align: center;
     }
-    .contacto-hero .section-label { color: var(--gold-light); }
-    .contacto-hero .section-title { color: var(--white); margin-bottom: 1rem; }
-    .contacto-hero .section-subtitle { color: rgba(253,250,246,0.6); margin: 0 auto; }
+
+    .contacto-hero .section-label {
+      color: var(--gold-light);
+    }
+
+    .contacto-hero .section-title {
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    .contacto-hero .section-subtitle {
+      color: rgba(253, 250, 246, 0.6);
+      margin: 0 auto;
+    }
 
     .contacto-grid {
       display: grid;
@@ -556,6 +669,7 @@
       padding: 4rem;
       background: var(--cream);
     }
+
     .contacto-info h3 {
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.6rem;
@@ -563,12 +677,14 @@
       color: var(--deep);
       margin-bottom: 2rem;
     }
+
     .contacto-item {
       display: flex;
       gap: 1rem;
       margin-bottom: 1.5rem;
       align-items: flex-start;
     }
+
     .contacto-icon {
       width: 40px;
       height: 40px;
@@ -580,6 +696,7 @@
       flex-shrink: 0;
       border-bottom: 2px solid var(--gold);
     }
+
     .contacto-item-text p {
       font-size: 0.72rem;
       letter-spacing: 0.18em;
@@ -587,21 +704,27 @@
       color: var(--text-muted);
       margin-bottom: 0.2rem;
     }
+
     .contacto-item-text strong {
       font-size: 0.95rem;
       color: var(--deep);
       font-weight: 400;
     }
+
     .contacto-item-text a {
       color: var(--deep);
       text-decoration: none;
       transition: color 0.2s;
     }
-    .contacto-item-text a:hover { color: var(--gold); }
+
+    .contacto-item-text a:hover {
+      color: var(--gold);
+    }
 
     .redes-section {
       margin-top: 2.5rem;
     }
+
     .redes-section h4 {
       font-size: 0.72rem;
       letter-spacing: 0.2em;
@@ -609,10 +732,12 @@
       color: var(--text-muted);
       margin-bottom: 1rem;
     }
+
     .redes-links {
       display: flex;
       gap: 1rem;
     }
+
     .red-link {
       width: 48px;
       height: 48px;
@@ -626,15 +751,30 @@
       font-size: 1.2rem;
       transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
     }
-    .red-link:hover { background: var(--deep); color: var(--white); border-color: var(--deep); transform: translateY(-3px); }
-    .red-link.wsp:hover { background: #25D366; border-color: #25D366; }
-    .red-link.ig:hover { background: #E4405F; border-color: #E4405F; }
+
+    .red-link:hover {
+      background: var(--deep);
+      color: var(--white);
+      border-color: var(--deep);
+      transform: translateY(-3px);
+    }
+
+    .red-link.wsp:hover {
+      background: #25D366;
+      border-color: #25D366;
+    }
+
+    .red-link.ig:hover {
+      background: #E4405F;
+      border-color: #E4405F;
+    }
 
     .contacto-map {
       position: relative;
       min-height: 450px;
       background: var(--sand);
     }
+
     /* === REEMPLAZÁ CON Google Maps embed === */
     .map-placeholder {
       width: 100%;
@@ -648,21 +788,25 @@
       text-align: center;
       padding: 2rem;
     }
+
     .map-placeholder span {
       font-size: 2.5rem;
       margin-bottom: 1rem;
     }
+
     .map-placeholder p {
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.1rem;
       color: var(--deep);
       margin-bottom: 0.5rem;
     }
+
     .map-placeholder small {
       font-size: 0.78rem;
       color: var(--text-muted);
       letter-spacing: 0.1em;
     }
+
     /*
       PARA REEMPLAZAR EL MAPA:
       <iframe
@@ -679,15 +823,20 @@
       align-items: center;
       gap: 1.5rem;
     }
-    .domicilio-banner span { font-size: 1.5rem; }
+
+    .domicilio-banner span {
+      font-size: 1.5rem;
+    }
+
     .domicilio-banner p {
       font-size: 0.9rem;
       color: var(--deep);
       font-weight: 500;
     }
+
     .domicilio-banner small {
       font-size: 0.8rem;
-      color: rgba(44,31,20,0.7);
+      color: rgba(44, 31, 20, 0.7);
     }
 
     /* ======================== AGENDA ======================== */
@@ -703,7 +852,7 @@
 
     .agenda-nota {
       display: inline-block;
-      background: rgba(201,168,76,0.12);
+      background: rgba(201, 168, 76, 0.12);
       border-left: 3px solid var(--gold);
       padding: 0.75rem 1.5rem;
       font-size: 0.85rem;
@@ -715,7 +864,10 @@
       max-width: 600px;
       width: fit-content;
     }
-    .agenda-nota strong { color: var(--deep); }
+
+    .agenda-nota strong {
+      color: var(--deep);
+    }
 
     .agenda-layout {
       display: grid;
@@ -728,22 +880,26 @@
       background: var(--white);
       padding: 2.5rem;
     }
+
     .cal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 2rem;
     }
+
     .cal-header h3 {
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.4rem;
       font-weight: 400;
       color: var(--deep);
     }
+
     .cal-nav {
       display: flex;
       gap: 0.5rem;
     }
+
     .cal-btn {
       width: 36px;
       height: 36px;
@@ -756,13 +912,19 @@
       justify-content: center;
       transition: background 0.2s;
     }
-    .cal-btn:hover { background: var(--gold); color: var(--white); border-color: var(--gold); }
+
+    .cal-btn:hover {
+      background: var(--gold);
+      color: var(--white);
+      border-color: var(--gold);
+    }
 
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       gap: 4px;
     }
+
     .cal-day-name {
       text-align: center;
       font-size: 0.65rem;
@@ -771,6 +933,7 @@
       color: var(--text-muted);
       padding: 0.5rem 0;
     }
+
     .cal-day {
       aspect-ratio: 1;
       display: flex;
@@ -783,7 +946,11 @@
       transition: background 0.2s, color 0.2s;
       position: relative;
     }
-    .cal-day.empty { pointer-events: none; }
+
+    .cal-day.empty {
+      pointer-events: none;
+    }
+
     .cal-day.weekend {
       color: var(--text-muted);
       opacity: 0.4;
@@ -794,10 +961,12 @@
       background: var(--gold);
       color: var(--white);
     }
+
     .cal-day.selected {
       background: var(--deep);
       color: var(--white);
     }
+
     .cal-day.today::after {
       content: '';
       position: absolute;
@@ -809,6 +978,7 @@
       background: var(--gold);
       border-radius: 50%;
     }
+
     .cal-day.past {
       opacity: 0.3;
       pointer-events: none;
@@ -820,6 +990,7 @@
       gap: 0.5rem;
       margin-top: 2rem;
     }
+
     .horario-slot {
       padding: 0.6rem;
       text-align: center;
@@ -829,8 +1000,19 @@
       border: 1px solid var(--sand);
       transition: background 0.2s, color 0.2s, border-color 0.2s;
     }
-    .horario-slot:hover { background: var(--gold); color: var(--white); border-color: var(--gold); }
-    .horario-slot.selected { background: var(--deep); color: var(--white); border-color: var(--deep); }
+
+    .horario-slot:hover {
+      background: var(--gold);
+      color: var(--white);
+      border-color: var(--gold);
+    }
+
+    .horario-slot.selected {
+      background: var(--deep);
+      color: var(--white);
+      border-color: var(--deep);
+    }
+
     .horario-placeholder {
       grid-column: 1 / -1;
       text-align: center;
@@ -846,6 +1028,7 @@
       position: sticky;
       top: 100px;
     }
+
     .agenda-panel h3 {
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.3rem;
@@ -853,12 +1036,14 @@
       color: var(--deep);
       margin-bottom: 0.5rem;
     }
+
     .agenda-panel p {
       font-size: 0.82rem;
       color: var(--text-muted);
       margin-bottom: 2rem;
       line-height: 1.6;
     }
+
     .resumen-item {
       display: flex;
       justify-content: space-between;
@@ -867,9 +1052,21 @@
       border-bottom: 1px solid var(--sand);
       font-size: 0.85rem;
     }
-    .resumen-item span { color: var(--text-muted); }
-    .resumen-item strong { color: var(--deep); font-weight: 500; }
-    .resumen-item.vacio strong { color: var(--stone); font-style: italic; font-weight: 300; }
+
+    .resumen-item span {
+      color: var(--text-muted);
+    }
+
+    .resumen-item strong {
+      color: var(--deep);
+      font-weight: 500;
+    }
+
+    .resumen-item.vacio strong {
+      color: var(--stone);
+      font-style: italic;
+      font-weight: 300;
+    }
 
     .seña-nota {
       background: var(--cream);
@@ -880,7 +1077,10 @@
       color: var(--text-muted);
       line-height: 1.6;
     }
-    .seña-nota strong { color: var(--deep); }
+
+    .seña-nota strong {
+      color: var(--deep);
+    }
 
     .btn-wsp-turno {
       display: flex;
@@ -899,7 +1099,12 @@
       border: none;
       transition: background 0.2s, transform 0.2s;
     }
-    .btn-wsp-turno:hover { background: #128C7E; transform: translateY(-2px); }
+
+    .btn-wsp-turno:hover {
+      background: #128C7E;
+      transform: translateY(-2px);
+    }
+
     .btn-wsp-turno:disabled,
     .btn-wsp-turno.disabled {
       background: var(--sand);
@@ -913,6 +1118,7 @@
       background: var(--deep);
       color: var(--white);
     }
+
     .agenda-horario-info h4 {
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.1rem;
@@ -920,15 +1126,22 @@
       margin-bottom: 1rem;
       color: var(--gold-light);
     }
+
     .dia-row {
       display: flex;
       justify-content: space-between;
       font-size: 0.8rem;
       padding: 0.4rem 0;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
-    .dia-row span:first-child { color: rgba(255,255,255,0.6); }
-    .dia-row span:last-child { color: var(--white); }
+
+    .dia-row span:first-child {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .dia-row span:last-child {
+      color: var(--white);
+    }
 
     /* FOOTER */
     footer {
@@ -940,6 +1153,7 @@
       flex-wrap: wrap;
       gap: 1rem;
     }
+
     .footer-logo {
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.4rem;
@@ -947,17 +1161,29 @@
       color: var(--white);
       letter-spacing: 0.1em;
     }
-    .footer-logo span { color: var(--gold); font-style: italic; }
+
+    .footer-logo span {
+      color: var(--gold);
+      font-style: italic;
+    }
+
     footer p {
       font-size: 0.75rem;
-      color: rgba(253,250,246,0.4);
+      color: rgba(253, 250, 246, 0.4);
       letter-spacing: 0.1em;
     }
 
     /* ANIMACIONES */
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .reveal {
@@ -965,6 +1191,7 @@
       transform: translateY(30px);
       transition: opacity 0.7s ease, transform 0.7s ease;
     }
+
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
@@ -972,28 +1199,105 @@
 
     /* RESPONSIVE */
     @media (max-width: 900px) {
-      nav { padding: 1.2rem 1.5rem; }
-      nav.scrolled { padding: 0.8rem 1.5rem; }
-      .nav-links { gap: 1.2rem; }
-      .hero { grid-template-columns: 1fr; }
-      .hero-right { height: 40vh; }
-      .hero-left { padding: 7rem 1.5rem 3rem; }
-      .services-grid-preview { grid-template-columns: 1fr; }
-      .home-services-preview { padding: 4rem 1.5rem; }
-      .home-cta-banner { padding: 3rem 1.5rem; flex-direction: column; }
-      #servicios { padding: 6rem 1.5rem 4rem; }
-      .servicios-full-grid { grid-template-columns: 1fr; }
-      .contacto-grid { grid-template-columns: 1fr; }
-      .contacto-info { padding: 3rem 1.5rem; }
-      .contacto-hero { padding: 6rem 1.5rem 3rem; }
-      #agenda { padding: 6rem 1.5rem 4rem; }
-      .agenda-layout { grid-template-columns: 1fr; }
-      .agenda-panel { position: relative; top: 0; }
-      .horarios-grid { grid-template-columns: repeat(3, 1fr); }
-      footer { padding: 2rem 1.5rem; flex-direction: column; text-align: center; }
+      nav {
+        padding: 1.2rem 1.5rem;
+      }
+
+      nav.scrolled {
+        padding: 0.8rem 1.5rem;
+      }
+
+      .nav-links {
+        gap: 1.2rem;
+      }
+
+      .hero {
+  grid-template-columns: 1fr;  /* ya estaba */
+}
+.hero-left {
+  padding: 7rem 1.5rem 3rem;   /* ya estaba */
+  background: none;             /* sacar el overlay que pusimos */
+  position: relative;
+  z-index: auto;
+}
+.hero-right {
+  position: relative;           /* sacar el absolute */
+  inset: auto;
+  height: auto;
+  z-index: auto;
+}
+.hero-img-placeholder {
+  height: auto;
+}
+.hero-img-placeholder img {
+  width: 100%;
+  height: auto;                 /* que entre la imagen completa */
+  object-fit: contain;
+  object-position: center;
+  filter: none;                 /* sacar el brightness */
+  display: block;
+}
+
+
+      .services-grid-preview {
+        grid-template-columns: 1fr;
+      }
+
+      .home-services-preview {
+        padding: 4rem 1.5rem;
+      }
+
+      .home-cta-banner {
+        padding: 3rem 1.5rem;
+        flex-direction: column;
+      }
+
+      #servicios {
+        padding: 6rem 1.5rem 4rem;
+      }
+
+      .servicios-full-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contacto-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contacto-info {
+        padding: 3rem 1.5rem;
+      }
+
+      .contacto-hero {
+        padding: 6rem 1.5rem 3rem;
+      }
+
+      #agenda {
+        padding: 6rem 1.5rem 4rem;
+      }
+
+      .agenda-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .agenda-panel {
+        position: relative;
+        top: 0;
+      }
+
+      .horarios-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      footer {
+        padding: 2rem 1.5rem;
+        flex-direction: column;
+        text-align: center;
+      }
     }
   </style>
 </head>
+
 <body>
 
 
@@ -1021,7 +1325,8 @@
         </h1>
         <p class="hero-subtitle">El momento de soltarlo todo es ahora.</p>
         <p class="hero-desc">
-          <strong>No pongas excusas.</strong> El momento de sacar el estrés y seguir con tu vida empieza ahora. Pedí tu turno y dejá que tu cuerpo descanse de verdad.
+          <strong>No pongas excusas.</strong> El momento de sacar el estrés y seguir con tu vida empieza ahora. Pedí tu
+          turno y dejá que tu cuerpo descanse de verdad.
         </p>
         <div class="hero-ctas">
           <a href="#" class="btn-primary" onclick="showPage('agenda')">
@@ -1030,6 +1335,23 @@
           <a href="#" class="btn-outline" onclick="showPage('servicios')">
             Ver servicios
           </a>
+        </div>
+      </div>
+      <!-- =============================================
+           IMAGEN MASAJISTA
+           Reemplazá "assets/masajista.jpg" con la ruta
+           real de tu imagen (IMG-20260531-WA0023.jpg)
+           ============================================= -->
+      <div class="hero-right">
+        <div class="hero-img-placeholder">
+          <img src="assets/masajista.jpg" alt="Alcides Lino Espinola — Masajista Profesional" style="
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+" />
+          <!-- NOTA: si la imagen queda muy abajo o cortada,
+                   ajustá object-position: center top / center / top center -->
         </div>
       </div>
     </section>
@@ -1042,23 +1364,27 @@
     <section class="home-services-preview">
       <div class="section-label">Especialidades</div>
       <h2 class="section-title">Cuerpo y bienestar,<br><em>en cada sesión</em></h2>
-      <p class="section-subtitle">Cada tratamiento es personalizado según tus necesidades. Sesiones a domicilio o en el local de Parque Chas.</p>
+      <p class="section-subtitle">Cada tratamiento es personalizado según tus necesidades. Sesiones a domicilio o en el
+        local de Parque Chas.</p>
 
       <div class="services-grid-preview">
         <div class="service-card-preview reveal">
           <div class="card-number">01</div>
           <h3>Masaje Descontracturante</h3>
-          <p>Liberá la tensión muscular acumulada. Técnica profunda sobre nudos y contracturas para que recuperes el movimiento natural.</p>
+          <p>Liberá la tensión muscular acumulada. Técnica profunda sobre nudos y contracturas para que recuperes el
+            movimiento natural.</p>
         </div>
         <div class="service-card-preview reveal" style="transition-delay:0.15s">
           <div class="card-number">02</div>
           <h3>Masaje Relajante</h3>
-          <p>Desconectate del mundo. Movimientos suaves y envolventes que bajan el cortisol y restauran tu calma interior.</p>
+          <p>Desconectate del mundo. Movimientos suaves y envolventes que bajan el cortisol y restauran tu calma
+            interior.</p>
         </div>
         <div class="service-card-preview reveal" style="transition-delay:0.3s">
           <div class="card-number">03</div>
           <h3>Belleza de Pies & Podología</h3>
-          <p>Cuidado integral de tus pies. Tratamiento profesional que combina bienestar estético con salud podológica.</p>
+          <p>Cuidado integral de tus pies. Tratamiento profesional que combina bienestar estético con salud podológica.
+          </p>
         </div>
       </div>
     </section>
@@ -1066,7 +1392,8 @@
     <div class="home-cta-banner reveal">
       <h2>El estrés no se va solo.<br><em>Un turno cambia todo.</em></h2>
       <!-- REEMPLAZÁ el número de WhatsApp: 5491127599497 -->
-      <a href="https://wa.me/5491127599497?text=Hola!%20Quiero%20reservar%20un%20turno%20en%20Aura%20Masajes." class="btn-gold" target="_blank">
+      <a href="https://wa.me/5491127599497?text=Hola!%20Quiero%20reservar%20un%20turno%20en%20Aura%20Masajes."
+        class="btn-gold" target="_blank">
         💬 Escribir por WhatsApp
       </a>
     </div>
@@ -1080,7 +1407,8 @@
       <div class="servicios-header" style="padding: 5rem 4rem 3rem;">
         <div class="section-label">Lo que hacemos</div>
         <h2 class="section-title">Nuestros <em>Servicios</em></h2>
-        <p class="section-subtitle" style="margin: 0 auto;">Cada sesión es única, cada cuerpo es distinto. Elegí lo que necesitás y coordinamos.</p>
+        <p class="section-subtitle" style="margin: 0 auto;">Cada sesión es única, cada cuerpo es distinto. Elegí lo que
+          necesitás y coordinamos.</p>
       </div>
 
       <div class="servicios-full-grid" style="padding: 0 4rem 6rem; max-width: 1400px; margin: 0 auto;">
@@ -1094,14 +1422,16 @@
           <div class="servicio-body">
             <span class="servicio-tag">Masajes</span>
             <h3>Masaje Descontracturante</h3>
-            <p>Técnica de presión profunda orientada a liberar contracturas musculares, nudos y tensiones acumuladas. Ideal para personas con estrés físico, deportistas o trabajos exigentes.</p>
+            <p>Técnica de presión profunda orientada a liberar contracturas musculares, nudos y tensiones acumuladas.
+              Ideal para personas con estrés físico, deportistas o trabajos exigentes.</p>
             <ul class="servicio-benefits">
               <li>Libera contracturas y nudos musculares</li>
               <li>Mejora la movilidad y rango de movimiento</li>
               <li>Reduce el dolor crónico de espalda y cuello</li>
               <li>Activa la circulación sanguínea</li>
             </ul>
-            <a href="https://wa.me/5491127599497?text=Hola!%20Me%20interesa%20el%20masaje%20descontracturante.%20¿Podemos%20coordinar%20un%20turno?" class="servicio-wsp" target="_blank">
+            <a href="https://wa.me/5491127599497?text=Hola!%20Me%20interesa%20el%20masaje%20descontracturante.%20¿Podemos%20coordinar%20un%20turno?"
+              class="servicio-wsp" target="_blank">
               💬 Consultar precio y turno
             </a>
           </div>
@@ -1115,14 +1445,16 @@
           <div class="servicio-body">
             <span class="servicio-tag">Masajes</span>
             <h3>Masaje Relajante</h3>
-            <p>Movimientos suaves, continuos y envolventes que inducen un estado profundo de calma. Reduce el cortisol, mejora el sueño y te devuelve el equilibrio emocional.</p>
+            <p>Movimientos suaves, continuos y envolventes que inducen un estado profundo de calma. Reduce el cortisol,
+              mejora el sueño y te devuelve el equilibrio emocional.</p>
             <ul class="servicio-benefits">
               <li>Reduce el estrés y la ansiedad</li>
               <li>Mejora la calidad del sueño</li>
               <li>Activa el sistema nervioso parasimpático</li>
               <li>Sensación de bienestar prolongada</li>
             </ul>
-            <a href="https://wa.me/5491127599497?text=Hola!%20Me%20interesa%20el%20masaje%20relajante.%20¿Podemos%20coordinar%20un%20turno?" class="servicio-wsp" target="_blank">
+            <a href="https://wa.me/5491127599497?text=Hola!%20Me%20interesa%20el%20masaje%20relajante.%20¿Podemos%20coordinar%20un%20turno?"
+              class="servicio-wsp" target="_blank">
               💬 Consultar precio y turno
             </a>
           </div>
@@ -1136,14 +1468,16 @@
           <div class="servicio-body">
             <span class="servicio-tag">Masajes</span>
             <h3>Masaje de Recuperación</h3>
-            <p>Diseñado para atletas y personas activas. Combina técnicas de drenaje y activación muscular para acelerar la recuperación post-esfuerzo y prevenir lesiones.</p>
+            <p>Diseñado para atletas y personas activas. Combina técnicas de drenaje y activación muscular para acelerar
+              la recuperación post-esfuerzo y prevenir lesiones.</p>
             <ul class="servicio-benefits">
               <li>Acelera la recuperación muscular</li>
               <li>Reduce el DOMS (dolor post-entrenamiento)</li>
               <li>Mejora la elasticidad y flexibilidad</li>
               <li>Previene lesiones recurrentes</li>
             </ul>
-            <a href="https://wa.me/5491127599497?text=Hola!%20Me%20interesa%20el%20masaje%20de%20recuperación.%20¿Podemos%20coordinar%20un%20turno?" class="servicio-wsp" target="_blank">
+            <a href="https://wa.me/5491127599497?text=Hola!%20Me%20interesa%20el%20masaje%20de%20recuperación.%20¿Podemos%20coordinar%20un%20turno?"
+              class="servicio-wsp" target="_blank">
               💬 Consultar precio y turno
             </a>
           </div>
@@ -1157,14 +1491,16 @@
           <div class="servicio-body">
             <span class="servicio-tag">Podología</span>
             <h3>Belleza de Pies & Podología</h3>
-            <p>Tratamiento completo de pies que integra cuidado podológico profesional con estética. Desde la salud del pie hasta su presentación, todo en una sola sesión.</p>
+            <p>Tratamiento completo de pies que integra cuidado podológico profesional con estética. Desde la salud del
+              pie hasta su presentación, todo en una sola sesión.</p>
             <ul class="servicio-benefits">
               <li>Tratamiento de callosidades y durezas</li>
               <li>Cuidado de uñas y cutículas</li>
               <li>Hidratación profunda y exfoliación</li>
               <li>Masaje podal incluido</li>
             </ul>
-            <a href="https://wa.me/5491127599497?text=Hola!%20Me%20interesa%20el%20servicio%20de%20belleza%20de%20pies.%20¿Podemos%20coordinar%20un%20turno?" class="servicio-wsp" target="_blank">
+            <a href="https://wa.me/5491127599497?text=Hola!%20Me%20interesa%20el%20servicio%20de%20belleza%20de%20pies.%20¿Podemos%20coordinar%20un%20turno?"
+              class="servicio-wsp" target="_blank">
               💬 Consultar precio y turno
             </a>
           </div>
@@ -1178,14 +1514,16 @@
           <div class="servicio-body">
             <span class="servicio-tag">Express</span>
             <h3>Masaje en Silla</h3>
-            <p>Sesión express de alta efectividad. Sin necesidad de camilla ni preparación. Enfocado en cuello, hombros, espalda alta y brazos. Perfecto para eventos, oficinas o sesiones rápidas de alivio.</p>
+            <p>Sesión express de alta efectividad. Sin necesidad de camilla ni preparación. Enfocado en cuello, hombros,
+              espalda alta y brazos. Perfecto para eventos, oficinas o sesiones rápidas de alivio.</p>
             <ul class="servicio-benefits">
               <li>Sin necesidad de desvestirse</li>
               <li>15 a 30 minutos de duración</li>
               <li>Ideal para eventos y corporativos</li>
               <li>Alivio inmediato de tensión cervical</li>
             </ul>
-            <a href="https://wa.me/5491127599497?text=Hola!%20Me%20interesa%20el%20masaje%20en%20silla.%20¿Podemos%20coordinar?" class="servicio-wsp" target="_blank">
+            <a href="https://wa.me/5491127599497?text=Hola!%20Me%20interesa%20el%20masaje%20en%20silla.%20¿Podemos%20coordinar?"
+              class="servicio-wsp" target="_blank">
               💬 Consultar precio y turno
             </a>
           </div>
@@ -1199,19 +1537,99 @@
           <div class="servicio-body">
             <span class="servicio-tag">A domicilio</span>
             <h3>Servicio a Domicilio</h3>
-            <p>Todos los servicios disponibles en la comodidad de tu hogar. Llevamos el equipamiento completo. Sin traslados, sin esperas. Solo relajación donde más cómodo estés.</p>
+            <p>Todos los servicios disponibles en la comodidad de tu hogar. Llevamos el equipamiento completo. Sin
+              traslados, sin esperas. Solo relajación donde más cómodo estés.</p>
             <ul class="servicio-benefits">
               <li>Disponible en CABA y GBA</li>
               <li>Equipamiento profesional completo</li>
               <li>Coordinar zona y disponibilidad</li>
               <li>Máxima comodidad y privacidad</li>
             </ul>
-            <a href="https://wa.me/5491127599497?text=Hola!%20Me%20interesa%20el%20servicio%20a%20domicilio.%20¿Hacen%20en%20mi%20zona?" class="servicio-wsp" target="_blank">
+            <a href="https://wa.me/5491127599497?text=Hola!%20Me%20interesa%20el%20servicio%20a%20domicilio.%20¿Hacen%20en%20mi%20zona?"
+              class="servicio-wsp" target="_blank">
               💬 Consultar disponibilidad en tu zona
             </a>
           </div>
         </div>
 
+      </div>
+
+      <!-- =============================================
+             SECCIÓN CERTIFICADO / CREDENCIALES
+             Reemplazá "assets/certificado.jpg" con la
+             ruta real (IMG-20260531-WA0022.jpg)
+             ============================================= -->
+      <div style="
+             background: var(--deep);
+             padding: 5rem 4rem;
+             margin-top: 1rem;
+             display: flex;
+             align-items: center;
+             justify-content: center;
+             gap: 4rem;
+             flex-wrap: wrap;
+           ">
+        <!-- Texto izquierda -->
+        <div style="max-width: 420px; flex: 1; min-width: 260px;">
+          <div class="section-label" style="color: var(--gold-light);">Formación profesional</div>
+          <h2 style="
+                 font-family: 'Cormorant Garamond', serif;
+                 font-size: clamp(1.8rem, 3vw, 2.6rem);
+                 font-weight: 300;
+                 color: var(--white);
+                 margin-bottom: 1rem;
+                 line-height: 1.2;
+               ">
+            Masajista <em style="font-style:italic; color:var(--gold-light);">certificado</em><br>por el Centro Médico
+            Escuela
+          </h2>
+          <p style="
+                 font-size: 0.9rem;
+                 color: rgba(253,250,246,0.65);
+                 line-height: 1.75;
+                 margin-bottom: 1.5rem;
+               ">
+            Alcides Lino Espinola ha rendido y aprobado los exámenes finales del curso de <strong
+              style="color:var(--white);">Masajista Profesional y Relax</strong>, avalado por la República Argentina —
+            Buenos Aires, Mayo 2026.
+          </p>
+          <div style="
+                 display: inline-flex;
+                 align-items: center;
+                 gap: 0.6rem;
+                 font-size: 0.72rem;
+                 letter-spacing: 0.2em;
+                 text-transform: uppercase;
+                 color: var(--gold);
+                 border-bottom: 1px solid var(--gold);
+                 padding-bottom: 0.2rem;
+               ">
+            ✦ Título habilitado · Expte. 38673
+          </div>
+        </div>
+
+        <!-- Imagen certificado -->
+        <div style="
+               flex: 0 0 auto;
+               width: clamp(280px, 40%, 420px);
+               border: 3px solid var(--gold);
+               box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+               transform: rotate(-1deg);
+               transition: transform 0.3s;
+             " onmouseenter="this.style.transform='rotate(0deg) scale(1.02)'"
+          onmouseleave="this.style.transform='rotate(-1deg)'">
+          <img src="assets/certificado.jpg" alt="Certificado — Masajista Profesional y Relax — Centro Médico Escuela"
+            style="
+                   width: 100%;
+                   display: block;
+                 " />
+          <!-- NOTA: si la imagen no carga, verificá que la ruta
+                    sea correcta. Puede ser:
+                    - assets/certificado.jpg
+                    - IMG-20260531-WA0022.jpg
+                    - ./imagenes/certificado.jpg
+                    según cómo organices tu carpeta de archivos -->
+        </div>
       </div>
     </section>
   </div>
@@ -1267,15 +1685,20 @@
             <h4>Redes sociales</h4>
             <div class="redes-links">
               <!-- REEMPLAZÁ href con tu Instagram real -->
-              <a href="https://www.instagram.com/aura.lino.masajes" target="_blank" class="red-link ig" title="Instagram">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              <a href="https://www.instagram.com/aura.lino.masajes" target="_blank" class="red-link ig"
+                title="Instagram">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
                 </svg>
               </a>
               <!-- REEMPLAZÁ con número real -->
               <a href="https://wa.me/5491127599497" target="_blank" class="red-link wsp" title="WhatsApp">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
                 </svg>
               </a>
             </div>
@@ -1284,7 +1707,10 @@
 
         <div class="contacto-map">
           <div class="map-placeholder">
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d26278.111671661358!2d-58.516715384920815!3d-34.58483866126086!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bcb66ca6ae7bf1%3A0xf28cf4a38e0a9db9!2sParque%20Chas%2C%20Cdad.%20Aut%C3%B3noma%20de%20Buenos%20Aires!5e0!3m2!1ses-419!2sar!4v1779588379617!5m2!1ses-419!2sar" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d26278.111671661358!2d-58.516715384920815!3d-34.58483866126086!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bcb66ca6ae7bf1%3A0xf28cf4a38e0a9db9!2sParque%20Chas%2C%20Cdad.%20Aut%C3%B3noma%20de%20Buenos%20Aires!5e0!3m2!1ses-419!2sar!4v1779588379617!5m2!1ses-419!2sar"
+              width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"></iframe>
             <span>🗺️</span>
             <p>Parque Chas, CABA</p>
           </div>
@@ -1301,12 +1727,14 @@
       <div class="agenda-header" style="padding: 5rem 4rem 2rem;">
         <div class="section-label">Reservas</div>
         <h2 class="section-title">Agenda tu <em>Turno</em></h2>
-        <p class="section-subtitle" style="margin: 0 auto 1.5rem;">Elegí día y horario. El turno se confirma por WhatsApp con el pago de la seña.</p>
+        <p class="section-subtitle" style="margin: 0 auto 1.5rem;">Elegí día y horario. El turno se confirma por
+          WhatsApp con el pago de la seña.</p>
       </div>
 
       <div class="agenda-nota">
         <span>⚠️</span>
-        <span><strong>Política de turnos:</strong> Todos los turnos requieren una seña del <strong>15%</strong> para ser confirmados. En caso de no presentarse sin aviso previo, la seña no se devuelve.</span>
+        <span><strong>Política de turnos:</strong> Todos los turnos requieren una seña del <strong>15%</strong> para ser
+          confirmados. En caso de no presentarse sin aviso previo, la seña no se devuelve.</span>
       </div>
 
       <div class="agenda-layout" style="padding: 0 4rem 6rem;">
@@ -1345,11 +1773,15 @@
           </div>
 
           <div class="seña-nota">
-            💳 <strong>Seña del 15%</strong> requerida para confirmar. Medios de pago: <strong>transferencia bancaria o Mercado Pago</strong>. Te enviamos el detalle por WhatsApp.
+            💳 <strong>Seña del 15%</strong> requerida para confirmar. Medios de pago: <strong>transferencia bancaria o
+              Mercado Pago</strong>. Te enviamos el detalle por WhatsApp.
           </div>
 
           <a href="#" id="btnWsp" class="btn-wsp-turno disabled" target="_blank">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
+            </svg>
             Confirmar por WhatsApp
           </a>
 
@@ -1360,7 +1792,8 @@
             <div class="dia-row"><span>Miércoles</span><span>08:00 — 12:00pm</span></div>
             <div class="dia-row"><span>Jueves</span><span>08:00 — 12:00pm</span></div>
             <div class="dia-row"><span>Viernes</span><span>08:00 — 12:00pm</span></div>
-            <div class="dia-row"><span>Consultar disponibilidad.</span><span>Consultar horarios via WhatsApp</span></div>
+            <div class="dia-row"><span>Consultar disponibilidad.</span><span>Consultar horarios via WhatsApp</span>
+            </div>
             <div class="dia-row"><span>Sábado</span><span style="color:rgba(255,255,255,0.35)">Cerrado</span></div>
             <div class="dia-row"><span>Domingo</span><span style="color:rgba(255,255,255,0.35)">Cerrado</span></div>
           </div>
@@ -1407,12 +1840,12 @@
     initReveal();
 
     // ===================== CALENDARIO =====================
-    const HORARIOS = ['08:00','08:30','09:00','09:30','10:00','10:30','11:00','11:30','12:00'];
+    const HORARIOS = ['08:00', '08:30', '09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '12:00'];
     let currentDate = new Date(2026, 4, 1); // Mayo 2026
     let selectedDay = null, selectedHorario = null;
 
-    const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
-    const DIAS_CORTOS = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+    const MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+    const DIAS_CORTOS = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
 
     function changeMonth(dir) {
       currentDate.setMonth(currentDate.getMonth() + dir);
@@ -1504,7 +1937,7 @@
       const btn = document.getElementById('btnWsp');
 
       if (selectedDay) {
-        const dias = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+        const dias = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
         diaEl.textContent = `${dias[selectedDay.getDay()]} ${selectedDay.getDate()} de ${MESES[selectedDay.getMonth()]}`;
         document.getElementById('resumenDia').classList.remove('vacio');
       } else {
@@ -1521,7 +1954,7 @@
       }
 
       if (selectedDay && selectedHorario) {
-        const dias = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+        const dias = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
         const diaStr = `${dias[selectedDay.getDay()]} ${selectedDay.getDate()} de ${MESES[selectedDay.getMonth()]}`;
         const msg = encodeURIComponent(`Hola! Quiero reservar un turno en Aura Masajes.\n📅 Día: ${diaStr}\n🕐 Horario: ${selectedHorario} hs\n\n¿Está disponible?`);
         // REEMPLAZÁ el número: 5491127599497
@@ -1534,4 +1967,5 @@
     }
   </script>
 </body>
+
 </html>
